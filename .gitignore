@@ -1,0 +1,16 @@
+.bloop/
+.bsp/
+.claude/settings.local.json
+.DS_Store
+.env
+.idea/
+.metals/
+.specify/feature.json.bak
+.vscode/
+*.class
+*.log
+project/project/
+project/target/
+target/
+.venv/
+__pycache__/

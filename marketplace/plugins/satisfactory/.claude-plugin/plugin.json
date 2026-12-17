@@ -1,0 +1,20 @@
+{
+  "name": "satisfactory",
+  "version": "0.0.0",
+  "description": "The satisfactory documentation as skills — the service and its API, the Scala client, using it from an ankka application, and writing a model.",
+  "author": {
+    "name": "ankka",
+    "url": "https://github.com/ankka-cloud/ankka-satisfaction"
+  },
+  "homepage": "https://satisfaction.ankka.cloud/",
+  "repository": "https://github.com/ankka-cloud/ankka-marketplace",
+  "license": "Apache-2.0",
+  "keywords": [
+    "satisfactory",
+    "ankka",
+    "timefold",
+    "constraint-solving",
+    "scheduling",
+    "vehicle-routing"
+  ]
+}
