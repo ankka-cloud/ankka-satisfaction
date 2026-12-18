@@ -60,9 +60,11 @@ class LineageHttpSuite extends ApiFixture:
     "from-patch on a solved plan keeps assignments, reports disruption, and starts feasible (SC-014)"
   ) {
     val parent = solved()
+    // Steps, not seconds: on a slow machine the parent stops while it is still improving, and a child
+    // given time goes on to reshuffle most of the plan, which says nothing about where it started.
     val patch =
       s"""{"patch":[{"op":"add","path":"/employees/[name=$firstEmployee]/desiredDates/-","value":"2026-10-06"}],
-         | "config":{"run":{"termination":{"spentLimit":"PT3S"}}}}""".stripMargin
+         | "config":{"run":{"termination":{"spentLimit":"PT20S","stepCountLimit":20}}}}""".stripMargin
     val child = post(s"$es/schedules/$parent/from-patch", patch)
     assertEquals(child.status, 202, child.toString)
     val id    = child.json.get("id").asText()

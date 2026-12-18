@@ -194,6 +194,9 @@ test("lineage, terminate, metadata, purge and restore") {
       u.metadata.score.isDefined && u.metadata.solverStatus == SolvingStatus.Active;
     case _ => false
   }
+  // A frame can carry a score a moment before that solution can be read, and there is nothing to
+  // derive from until it can.
+  while scheduling.get(parent).modelOutput.isEmpty do Thread.sleep(100)
   val child = scheduling.fromPatch(
     parent,
     Nil,
